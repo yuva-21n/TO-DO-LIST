@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="external.css">
+</head>
+<body>
+    <div id="todo">
+<h1>TO-DO-LIST</h1>
+<input  id="input">
+<button onclick="add()">Add</button>
+<ul id="list-cont">
+    <li>
+        hello
+        <button onclick="deleteitem(event)">delete</button>
+    </li>
+</ul>
+<script>
+var input=document.getElementById("input")
+var ul=document.getElementById("list-cont")
+function add()
+{
+    var listitem=document.createElement("li")
+listitem.innerHTML= input.value +"<button onclick='deleteitem(event)'>delete</button>"  //hello nu kuduta hello nu matum add agum next next so nambaluku input box la kudukuradha add pananum so
+ul.append(listitem)
+}
+function deleteitem(event){//delete item click panumbodhu adoda event object pass panrann (event la alreday functions irukum predefined a )
+event.target.parentElement.remove()//parant kuduta button oda parent list um deete agum
+}
+</script>
+</div>
+</body>
+</html>
